@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>アクティブリコール完全ガイド｜宅建資格ラボ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal:#0F6E56;
+    --teal-deep:#0A4D3C;
+    --teal-ink:#073329;
+    --blue:#185FA5;      --blue-bg:#E6F1FB;
+    --red:#A32D2D;       --red-bg:#FCEBEB;
+    --amber:#854F0B;     --amber-bg:#FAEEDA;
+    --paper:#FAF9F6;
+    --ink:#19211D;
+    --muted:#5C665F;
+    --line:#E3E6E1;
+    --card:#FFFFFF;
+    --serif:"Noto Serif JP",serif;
+    --sans:"Noto Sans JP",sans-serif;
+    --mono:"Roboto Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--teal);color:#fff}
+
+  /* ---------- brand bar ---------- */
+  .brandbar{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px clamp(18px,5vw,56px);
+    background:rgba(250,249,246,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .brandbar .logo{
+    font-family:var(--serif);font-weight:900;font-size:16px;letter-spacing:.04em;
+    color:var(--teal);display:flex;align-items:center;gap:8px;
+  }
+  .brandbar .logo::before{
+    content:"";width:9px;height:18px;background:var(--teal);
+    display:inline-block;border-radius:1px;
+  }
+  .brandbar .tag{font-size:11px;color:var(--muted);letter-spacing:.18em;font-weight:500}
+
+  /* ---------- shared layout ---------- */
+  section{padding:clamp(64px,9vw,128px) clamp(18px,5vw,56px)}
+  .wrap{max-width:920px;margin:0 auto}
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;
+    color:var(--teal);text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:"";display:inline-block;width:26px;height:0;
+    border-bottom:2px solid var(--teal);
+  }
+  h2{
+    font-family:var(--serif);font-weight:900;
+    font-size:clamp(26px,4.4vw,42px);line-height:1.35;letter-spacing:.01em;
+    margin-bottom:18px;
+  }
+  h3{font-family:var(--serif);font-weight:700;font-size:clamp(18px,2.6vw,23px);line-height:1.5;margin-bottom:10px}
+  .lead{font-size:clamp(15px,2vw,17px);color:var(--muted);max-width:60ch;margin-bottom:14px}
+  p+p{margin-top:14px}
+  .src{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.02em}
+
+  /* the blank — signature motif */
+  .blank{
+    display:inline-block;min-width:2.6em;padding:0 .35em;
+    border-bottom:3px solid var(--teal);
+    color:transparent;font-weight:700;text-align:center;
+    cursor:pointer;transition:.25s;border-radius:2px 2px 0 0;
+    user-select:none;
+  }
+  .blank.show{color:var(--teal);background:rgba(15,110,86,.08);border-bottom-color:var(--teal)}
+  .blank:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--teal-deep);color:#EAF3EF;position:relative;overflow:hidden;
+    padding-top:clamp(72px,11vw,140px);padding-bottom:clamp(72px,11vw,140px);
+  }
+  .hero::after{
+    content:"";position:absolute;right:-12%;top:-30%;width:60%;height:160%;
+    background:radial-gradient(circle at center,rgba(15,110,86,.55),transparent 62%);
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .hero .eyebrow{color:#7FD0B8}
+  .hero .eyebrow::before{border-color:#7FD0B8}
+  .hero h1{
+    font-family:var(--serif);font-weight:900;color:#fff;
+    font-size:clamp(34px,7vw,68px);line-height:1.22;letter-spacing:.005em;
+    margin-bottom:26px;
+  }
+  .hero h1 em{font-style:normal;color:#7FD0B8}
+  .hero .sub{font-size:clamp(15px,2.2vw,19px);color:#BcdCD2;color:#B9D5CB;max-width:54ch;margin-bottom:46px}
+
+  .herodemo{
+    background:rgba(255,255,255,.06);border:1px solid rgba(127,208,184,.3);
+    border-radius:14px;padding:clamp(22px,4vw,34px);max-width:640px;
+  }
+  .herodemo .qlabel{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#7FD0B8;margin-bottom:14px}
+  .herodemo .q{font-family:var(--serif);font-size:clamp(17px,2.8vw,22px);line-height:1.7;color:#fff;margin-bottom:22px}
+  .herodemo .q .hblank{
+    display:inline-block;min-width:3.2em;text-align:center;
+    border-bottom:3px solid #7FD0B8;color:transparent;font-weight:700;padding:0 .3em;
+    cursor:pointer;transition:.3s;border-radius:2px 2px 0 0;
+  }
+  .herodemo .q .hblank.show{color:#7FD0B8;background:rgba(127,208,184,.14)}
+  .herodemo .hbtn{
+    font-family:var(--sans);font-weight:700;font-size:14px;
+    background:#7FD0B8;color:var(--teal-ink);border:none;border-radius:8px;
+    padding:13px 22px;cursor:pointer;transition:.2s;letter-spacing:.03em;
+  }
+  .herodemo .hbtn:hover{background:#9BDCC8;transform:translateY(-1px)}
+  .herodemo .hbtn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  .herodemo .hnote{font-size:13px;color:#9FC4B8;margin-top:18px;line-height:1.6;display:none}
+  .herodemo .hnote.show{display:block}
+
+  /* ---------- experience 1: fluency illusion ---------- */
+  .step-track{display:flex;gap:8px;margin:30px 0 36px;flex-wrap:wrap}
+  .step-track .pill{
+    font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;
+    padding:7px 13px;border-radius:20px;border:1px solid var(--line);color:var(--muted);
+    background:var(--card);transition:.3s;
+  }
+  .step-track .pill.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .step-track .pill.done{background:rgba(15,110,86,.1);color:var(--teal);border-color:transparent}
+
+  .demo-card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:clamp(24px,4vw,40px);box-shadow:0 1px 0 rgba(0,0,0,.02);
+  }
+  .demo-stage{min-height:60px}
+  .read-box{
+    background:var(--blue-bg);border-left:4px solid var(--blue);border-radius:0 10px 10px 0;
+    padding:20px 22px;font-family:var(--serif);font-size:clamp(15px,2.2vw,18px);line-height:1.85;
+  }
+  .read-box .k{color:var(--blue);font-weight:700}
+  .confidence{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .conf-btn{
+    flex:1;min-width:130px;border:1.5px solid var(--line);background:var(--card);
+    border-radius:10px;padding:16px;cursor:pointer;text-align:left;transition:.18s;font-family:var(--sans);
+  }
+  .conf-btn:hover{border-color:var(--teal);transform:translateY(-2px)}
+  .conf-btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .conf-btn .ct{font-weight:700;font-size:15px;color:var(--ink);display:block;margin-bottom:3px}
+  .conf-btn .cs{font-size:12px;color:var(--muted)}
+  .recall-q{font-family:var(--serif);font-weight:700;font-size:clamp(16px,2.4vw,20px);line-height:1.6;margin-bottom:16px}
+  .recall-input{
+    width:100%;border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;
+    font-family:var(--sans);font-size:15px;color:var(--ink);resize:vertical;min-height:90px;line-height:1.7;
+  }
+  .recall-input:focus{outline:none;border-color:var(--teal)}
+  .gap-result{display:none}
+  .gap-result.show{display:block;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .answer-reveal{
+    background:var(--red-bg);border-left:4px solid var(--red);border-radius:0 10px 10px 0;
+    padding:18px 22px;margin-top:6px;
+  }
+  .answer-reveal .al{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--red);font-weight:700;margin-bottom:8px}
+  .answer-reveal .av{font-family:var(--serif);font-size:clamp(15px,2.2vw,18px);font-weight:700;color:var(--ink);line-height:1.7}
+  .verdict{
+    margin-top:20px;padding:20px 22px;border-radius:12px;background:var(--amber-bg);
+    border-left:4px solid var(--amber);font-size:14px;line-height:1.8;color:#4a3210;
+  }
+  .verdict strong{color:var(--amber)}
+  .btn{
+    font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.03em;
+    background:var(--teal);color:#fff;border:none;border-radius:9px;
+    padding:13px 24px;cursor:pointer;transition:.2s;margin-top:22px;
+  }
+  .btn:hover{background:var(--teal-ink);transform:translateY(-1px)}
+  .btn:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+  .btn.ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+  .btn.ghost:hover{background:rgba(15,110,86,.08)}
+
+  /* ---------- evidence ---------- */
+  .evidence{background:#0F1714;color:#E6EDE9}
+  .evidence .eyebrow{color:#7FD0B8}
+  .evidence .eyebrow::before{border-color:#7FD0B8}
+  .evidence h2{color:#fff}
+  .evidence .lead{color:#9FB3AB}
+  .bars{display:grid;gap:28px;margin-top:40px}
+  .bar-row .blabel{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+  .bar-row .bname{font-family:var(--sans);font-weight:700;font-size:15px}
+  .bar-row .bval{font-family:var(--mono);font-weight:700;font-size:clamp(22px,4vw,34px)}
+  .bar-track{height:16px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden}
+  .bar-fill{height:100%;width:0;border-radius:10px;transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+  .bar-fill.win{background:linear-gradient(90deg,#0F6E56,#7FD0B8)}
+  .bar-fill.lose{background:rgba(163,45,45,.85)}
+  .bar-cap{font-size:12px;color:#8AA39A;margin-top:8px;font-family:var(--mono)}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;margin-top:48px;background:rgba(255,255,255,.08);border-radius:14px;overflow:hidden}
+  .stat-cell{background:#0F1714;padding:26px 22px}
+  .stat-cell .sn{font-family:var(--mono);font-weight:700;font-size:clamp(28px,5vw,42px);color:#7FD0B8;line-height:1}
+  .stat-cell .sd{font-size:13px;color:#9FB3AB;margin-top:12px;line-height:1.7}
+  .mech{margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .mech .mcard{background:rgba(255,255,255,.04);border:1px solid rgba(127,208,184,.16);border-radius:12px;padding:22px}
+  .mech .mcard h3{color:#fff;font-size:17px}
+  .mech .mcard p{font-size:13.5px;color:#9FB3AB;line-height:1.75}
+
+  /* ---------- flashcards ---------- */
+  .deck-meta{display:flex;justify-content:space-between;align-items:center;margin:8px 0 18px}
+  .deck-meta .counter{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--teal)}
+  .deck-meta .deck-tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted)}
+  .flashcard{
+    perspective:1400px;height:clamp(260px,42vw,300px);cursor:pointer;margin-bottom:18px;
+  }
+  .fc-inner{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+  .flashcard.flipped .fc-inner{transform:rotateY(180deg)}
+  .fc-face{
+    position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    border-radius:16px;padding:clamp(26px,4vw,40px);display:flex;flex-direction:column;justify-content:center;
+    border:1px solid var(--line);
+  }
+  .fc-front{background:var(--card)}
+  .fc-back{background:var(--teal);color:#fff;transform:rotateY(180deg);border-color:var(--teal)}
+  .fc-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;font-weight:700;margin-bottom:16px}
+  .fc-front .fc-kicker{color:var(--teal)}
+  .fc-back .fc-kicker{color:rgba(255,255,255,.7)}
+  .fc-q{font-family:var(--serif);font-weight:700;font-size:clamp(18px,3vw,25px);line-height:1.55}
+  .fc-a{font-family:var(--serif);font-weight:700;font-size:clamp(19px,3.2vw,27px);line-height:1.5;margin-bottom:10px}
+  .fc-note{font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.85)}
+  .fc-hint{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:20px;letter-spacing:.05em}
+  .fc-back .fc-hint{color:rgba(255,255,255,.6)}
+  .deck-controls{display:flex;gap:10px;align-items:center}
+  .deck-controls .grade{display:flex;gap:10px;flex:1}
+  .grade-btn{
+    flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:10px;
+    padding:13px;cursor:pointer;font-family:var(--sans);font-weight:700;font-size:13.5px;transition:.18s;
+  }
+  .grade-btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .grade-btn.ok{color:var(--teal)} .grade-btn.ok:hover{background:rgba(15,110,86,.1);border-color:var(--teal);transform:translateY(-2px)}
+  .grade-btn.ng{color:var(--red)} .grade-btn.ng:hover{background:var(--red-bg);border-color:var(--red);transform:translateY(-2px)}
+  .deck-done{display:none;text-align:center;padding:40px 20px}
+  .deck-done.show{display:block}
+  .deck-done .score{font-family:var(--mono);font-weight:700;font-size:clamp(30px,6vw,46px);color:var(--teal)}
+
+  /* ---------- blank recall ---------- */
+  .recall-prompt{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(24px,4vw,40px);
+  }
+  .topic-chip{
+    display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;font-weight:700;
+    color:var(--amber);background:var(--amber-bg);padding:6px 12px;border-radius:6px;margin-bottom:18px;
+  }
+  .model-answer{display:none;margin-top:22px}
+  .model-answer.show{display:block;animation:fade .4s ease}
+  .model-answer .ma-head{font-family:var(--mono);font-size:11px;letter-spacing:.1em;font-weight:700;color:var(--teal);margin-bottom:12px}
+  .model-answer ul{list-style:none;display:grid;gap:10px}
+  .model-answer li{
+    background:rgba(15,110,86,.06);border-left:3px solid var(--teal);border-radius:0 8px 8px 0;
+    padding:12px 16px;font-size:14.5px;line-height:1.7;
+  }
+  .model-answer li b{color:var(--teal)}
+
+  /* ---------- spaced schedule ---------- */
+  .sched{background:var(--blue-bg)}
+  .sched .eyebrow{color:var(--blue)} .sched .eyebrow::before{border-color:var(--blue)}
+  .sched-tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(24px,4vw,40px);margin-top:36px}
+  .date-row{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-bottom:8px}
+  .date-row label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:8px}
+  .date-row input{font-family:var(--sans);font-size:15px;border:1.5px solid var(--line);border-radius:9px;padding:12px 14px}
+  .date-row input:focus{outline:none;border-color:var(--blue)}
+  .timeline{margin-top:34px;position:relative;display:grid;gap:0}
+  .tl-item{display:grid;grid-template-columns:auto 1fr;gap:18px;padding-bottom:26px;position:relative}
+  .tl-item:not(:last-child)::before{content:"";position:absolute;left:13px;top:28px;bottom:-2px;width:2px;background:var(--line)}
+  .tl-dot{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:12px;z-index:1}
+  .tl-item.exam .tl-dot{background:var(--red)}
+  .tl-body .tl-when{font-family:var(--mono);font-weight:700;font-size:14px;color:var(--ink)}
+  .tl-body .tl-date{font-family:var(--mono);font-size:12px;color:var(--blue);margin-left:8px}
+  .tl-item.exam .tl-date{color:var(--red)}
+  .tl-body .tl-what{font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.6}
+
+  /* ---------- mistakes ---------- */
+  .mistakes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:40px}
+  .mistake{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;border-top:3px solid var(--red)}
+  .mistake .mnum{font-family:var(--mono);font-weight:700;font-size:13px;color:var(--red);margin-bottom:12px}
+  .mistake h3{font-size:18px;margin-bottom:8px}
+  .mistake p{font-size:13.5px;color:var(--muted);line-height:1.75}
+  .mistake .fix{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-size:13px;line-height:1.7}
+  .mistake .fix b{color:var(--teal)}
+
+  /* ---------- takken application ---------- */
+  .apply{background:var(--teal-deep);color:#EAF3EF}
+  .apply .eyebrow{color:#7FD0B8} .apply .eyebrow::before{border-color:#7FD0B8}
+  .apply h2{color:#fff}
+  .apply-list{display:grid;gap:16px;margin-top:38px}
+  .apply-item{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;background:rgba(255,255,255,.05);border-radius:12px;padding:22px 24px;border:1px solid rgba(127,208,184,.16)}
+  .apply-item .ai-mark{font-family:var(--mono);font-weight:700;font-size:13px;color:#7FD0B8;padding-top:2px}
+  .apply-item .ai-body h3{color:#fff;font-size:17px;margin-bottom:6px}
+  .apply-item .ai-body p{font-size:13.5px;color:#9FC4B8;line-height:1.75}
+
+  /* ---------- CTA / footer ---------- */
+  .cta{background:var(--paper);text-align:center}
+  .cta .wrap{max-width:680px}
+  .cta .philosophy{font-family:var(--serif);font-weight:900;font-size:clamp(24px,4.5vw,38px);line-height:1.5;margin-bottom:20px}
+  .cta .philosophy span{color:var(--teal)}
+  .cta p{color:var(--muted);font-size:15px;margin-bottom:34px}
+  .line-btn{
+    display:inline-flex;align-items:center;gap:12px;background:#06C755;color:#fff;
+    font-family:var(--sans);font-weight:700;font-size:16px;text-decoration:none;
+    padding:18px 40px;border-radius:50px;transition:.2s;box-shadow:0 6px 20px rgba(6,199,85,.28);
+  }
+  .line-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(6,199,85,.36)}
+  .line-btn:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+  .line-btn::before{content:"LINE";font-family:var(--mono);font-weight:700;font-size:13px;background:rgba(255,255,255,.22);padding:4px 9px;border-radius:6px}
+  .foot{padding:40px 20px 60px;text-align:center;border-top:1px solid var(--line)}
+  .foot .fl{font-family:var(--serif);font-weight:900;color:var(--teal);font-size:15px;margin-bottom:8px}
+  .foot .fs{font-size:12px;color:var(--muted);line-height:1.9}
+  .foot a{color:var(--muted);text-decoration:underline}
+
+  @media (max-width:560px){
+    .confidence{flex-direction:column}
+    .conf-btn{min-width:0}
+    .deck-controls{flex-direction:column}
+    .deck-controls .grade{width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto}
+    .fc-inner{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="brandbar">
+  <div class="logo">宅建資格ラボ</div>
+  <div class="tag">ACTIVE RECALL GUIDE</div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">学習法の科学</span>
+    <h1>「読んだ」は、<br><em>覚えた</em>ではない。</h1>
+    <p class="sub">テキストを何度も読む。マーカーを引く。なんとなく分かった気になる。——その安心感の正体を、まず体験してください。</p>
+
+    <div class="herodemo">
+      <div class="qlabel">▶ 30秒テスト・宅建業法</div>
+      <p class="q">宅建業者が自ら売主となる場合、クーリング・オフは書面で告げられた日から起算して<span class="hblank" id="hblank" tabindex="0" role="button" aria-label="答えを表示">?</span>以内なら可能。</p>
+      <button class="hbtn" id="hbtn">思い出してから開く</button>
+      <p class="hnote" id="hnote">——「8日」と即答できましたか？できなかったなら、それが<b style="color:#7FD0B8">流暢性の錯覚</b>です。見れば分かる（認識）と、自力で出せる（想起）は別の能力。試験が問うのは後者だけ。</p>
+    </div>
+  </div>
+</header>
+
+<!-- EXPERIENCE 1: FLUENCY ILLUSION -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">体験 01</span>
+    <h2>流暢性の錯覚を、自分で確かめる</h2>
+    <p class="lead">再読は「できているという錯覚」を作ります。脳が見慣れた情報を認識し、その認識を理解と取り違える。研究では、再読中心の学習者は自分の習熟度を30〜50%過大評価すると報告されています。</p>
+
+    <div class="step-track" id="stepTrack">
+      <span class="pill active" data-step="1">1 読む</span>
+      <span class="pill" data-step="2">2 自信度</span>
+      <span class="pill" data-step="3">3 想起</span>
+      <span class="pill" data-step="4">4 ギャップ</span>
+    </div>
+
+    <div class="demo-card">
+      <!-- step 1 -->
+      <div class="demo-stage" id="stage1">
+        <h3>STEP 1 ── まず10秒、ふつうに読んでください</h3>
+        <div class="read-box" style="margin-top:14px">
+          農地を駐車場にするなど、自分の農地を<span class="k">農地以外に転用</span>する場合は<span class="k">農地法4条</span>の許可が必要。原則は<span class="k">都道府県知事等</span>の許可だが、<span class="k">市街化区域内</span>の農地なら、あらかじめ<span class="k">農業委員会へ届出</span>れば許可は不要になる。
+        </div>
+        <button class="btn" id="to2">読んだ → 次へ</button>
+      </div>
+
+      <!-- step 2 -->
+      <div class="demo-stage" id="stage2" style="display:none">
+        <h3>STEP 2 ── どれくらい「覚えた」と思いますか？</h3>
+        <p class="lead" style="margin-top:6px">正直に選んでください。あとで答え合わせします。</p>
+        <div class="confidence">
+          <button class="conf-btn" data-conf="バッチリ覚えた"><span class="ct">バッチリ</span><span class="cs">完璧に再現できる</span></button>
+          <button class="conf-btn" data-conf="だいたい覚えた"><span class="ct">だいたい</span><span class="cs">8割は言えそう</span></button>
+          <button class="conf-btn" data-conf="あやしい"><span class="ct">あやしい</span><span class="cs">読んだだけかも</span></button>
+        </div>
+      </div>
+
+      <!-- step 3 -->
+      <div class="demo-stage" id="stage3" style="display:none">
+        <h3>STEP 3 ── テキストを見ずに、書き出す</h3>
+        <p class="recall-q" style="margin-top:14px">自分の農地を駐車場に転用する場合、<b>①何条の許可か ②原則の許可権者は誰か ③市街化区域内ならどうなるか</b>——テキストを見ずに書いてください。</p>
+        <textarea class="recall-input" id="recallInput" placeholder="ここに思い出した内容を入力…（手を動かすことに意味があります）"></textarea>
+        <button class="btn" id="to4">答え合わせする</button>
+      </div>
+
+      <!-- step 4 -->
+      <div class="demo-stage gap-result" id="stage4">
+        <h3>STEP 4 ── 認識と想起のギャップ</h3>
+        <div class="answer-reveal" style="margin-top:14px">
+          <div class="al">正解</div>
+          <div class="av">① 農地法<b style="color:var(--red)">4条</b>の許可　② 原則<b style="color:var(--red)">都道府県知事等</b>の許可　③ 市街化区域内なら<b style="color:var(--red)">農業委員会へ届出</b>で許可不要</div>
+        </div>
+        <div class="verdict" id="verdict"></div>
+        <button class="btn ghost" id="resetDemo">もう一度やる</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVIDENCE -->
+<section class="evidence">
+  <div class="wrap">
+    <span class="eyebrow">エビデンス</span>
+    <h2>「思い出す」は「読み返す」の<br>2倍以上、記憶に残る</h2>
+    <p class="lead">これは精神論ではなく、認知心理学で最も強く裏づけられた発見のひとつです。</p>
+
+    <div class="bars" id="bars">
+      <div class="bar-row">
+        <div class="blabel"><span class="bname">検索練習グループ（思い出す）</span><span class="bval" style="color:#7FD0B8">80%</span></div>
+        <div class="bar-track"><div class="bar-fill win" data-w="80"></div></div>
+        <div class="bar-cap">1週間後の保持率</div>
+      </div>
+      <div class="bar-row">
+        <div class="blabel"><span class="bname">再読グループ（読み返す）</span><span class="bval" style="color:#D98A8A">34%</span></div>
+        <div class="bar-track"><div class="bar-fill lose" data-w="34"></div></div>
+        <div class="bar-cap">同条件・1週間後</div>
+      </div>
+    </div>
+    <p class="src" style="margin-top:18px;color:#7d968c">出典：Roediger &amp; Karpicke (2006)。たった一度の想起で長期記憶が倍以上に。</p>
+
+    <div class="stat-grid">
+      <div class="stat-cell"><div class="sn">84%</div><div class="sd">大学生が「再読」を主な学習法と回答。一方、自己テストを使うのはわずか11%（Karpicke 2009）。だからこそ差がつく。</div></div>
+      <div class="stat-cell"><div class="sn">82%</div><div class="sd">分散学習の317実験のうち259件で、まとめ学習より分けて学ぶ方が勝った（Cepeda 2006）。</div></div>
+      <div class="stat-cell"><div class="sn">No.1</div><div class="sd">主要な学習技法のレビューで、練習テストは「高い有用性」と評価された2技法の1つ（Dunlosky 2013）。</div></div>
+    </div>
+
+    <div class="mech">
+      <div class="mcard"><h3>なぜ効くのか①</h3><p>努力を伴う検索が記憶痕跡を固定する。fMRIでは、想起は長期記憶に関わる前頭前野と海馬を活性化させるが、受動的な読書は視覚処理を動かすだけ。</p></div>
+      <div class="mcard"><h3>なぜ効くのか②</h3><p>Bjorkの「望ましい困難」。最も効果的な方法ほど、その場では難しく感じる。その苦労こそが定着のサイン——簡単＝効いていない。</p></div>
+      <div class="mcard"><h3>なぜ効くのか③</h3><p>認識と想起は別系統。見て「これこれ」は認識、手がかりなしでゼロから出すのが想起。試験は想起しか測らない。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE 2: FLASHCARDS -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">体験 02</span>
+    <h2>検索練習・宅建カード</h2>
+    <p class="lead">最も手軽なアクティブリコールがフラッシュカード。「思い出す→自己採点→苦手に時間を寄せる」を回します。カードをタップして答えを確認し、できた／できなかったを正直に押してください。</p>
+
+    <div class="deck-meta">
+      <span class="counter" id="fcCounter">1 / 4</span>
+      <span class="deck-tag">権利関係 ・ 宅建業法</span>
+    </div>
+
+    <div id="deckArea">
+      <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="カードをめくる">
+        <div class="fc-inner">
+          <div class="fc-face fc-front">
+            <div class="fc-kicker" id="fcKicker">▶ 農地法</div>
+            <div class="fc-q" id="fcQ"></div>
+            <div class="fc-hint">タップして答えを見る</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-kicker">答え</div>
+            <div class="fc-a" id="fcA"></div>
+            <div class="fc-note" id="fcNote"></div>
+            <div class="fc-hint">下のボタンで自己採点</div>
+          </div>
+        </div>
+      </div>
+      <div class="deck-controls">
+        <div class="grade">
+          <button class="grade-btn ng" id="gradeNg">✕ 思い出せなかった</button>
+          <button class="grade-btn ok" id="gradeOk">✓ 思い出せた</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="deck-done" id="deckDone">
+      <div class="score" id="deckScore"></div>
+      <p class="lead" style="margin:14px auto 0">✕がついたカードこそ伸びしろ。間違いは「なぜ間違えたか」を理解して初めて意味を持ちます。放置された誤りは固定化したギャップになる。</p>
+      <button class="btn" id="deckReset">もう一周する</button>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE 3: BLANK RECALL -->
+<section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <span class="eyebrow">体験 03</span>
+    <h2>白紙想起（ブランクページ）</h2>
+    <p class="lead">カードより強力なのが、何も見ずにテーマを白紙に再構成する方法。定義・リスト・体系の整理に効きます。下のテーマで、まず自分で書き切ってからモデル解答と照合してください。</p>
+
+    <div class="recall-prompt">
+      <span class="topic-chip">今日のテーマ</span>
+      <h3>農地法 3条・4条・5条の違いを、<br>「許可権者」とセットで書き出す</h3>
+      <textarea class="recall-input" id="blankInput" style="margin-top:18px" placeholder="3条＝… / 4条＝… / 5条＝… のように、許可が誰に必要かまで書いてみる"></textarea>
+      <button class="btn" id="showModel">書けた → モデル解答と照合</button>
+
+      <div class="model-answer" id="modelAnswer">
+        <div class="ma-head">モデル解答 ── 自分の答えと突き合わせる</div>
+        <ul>
+          <li><b>3条（権利移動）</b>：農地を農地のまま売買・貸借 → <b>農業委員会</b>の許可</li>
+          <li><b>4条（転用）</b>：自分の農地を農地以外にする → 原則<b>都道府県知事等</b>の許可</li>
+          <li><b>5条（転用目的の権利移動）</b>：転用する目的で売買・貸借 → 原則<b>都道府県知事等</b>の許可</li>
+          <li><b>共通の例外</b>：市街化区域内の農地（4条・5条）は <b>農業委員会へ届出</b>で許可不要</li>
+        </ul>
+        <p class="src" style="margin-top:16px">書けなかった項目だけ、テキストに戻る。これが「ループを閉じる」フィードバック。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPACED SCHEDULE -->
+<section class="sched">
+  <div class="wrap">
+    <span class="eyebrow">タイミング設計</span>
+    <h2>分散反復・試験日から逆算</h2>
+    <p class="lead">想起は「忘れかけてから」やると最も効きます。簡単に感じるなら、復習が早すぎるサイン。試験日を入れると、当日・1〜2日後・1週間後・直前の復習タイミングを出します。</p>
+
+    <div class="sched-tool">
+      <div class="date-row">
+        <div>
+          <label for="examDate">本試験の日（例：2026-10-18）</label>
+          <input type="date" id="examDate" value="2026-10-18">
+        </div>
+        <button class="btn" id="buildSched" style="margin-top:0;background:var(--blue)">スケジュールを作る</button>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MISTAKES -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">注意</span>
+    <h2>やりがちな4つの失敗</h2>
+    <p class="lead">効果が出ないときは、たいていこのどれか。「望ましい困難」の"望ましい"はフィードバックがあってこそ成立します。</p>
+    <div class="mistakes-grid">
+      <div class="mistake">
+        <div class="mnum">MISS 01</div>
+        <h3>間隔を詰めすぎる</h3>
+        <p>毎日同じ所を見て安心する。だが忘却こそが燃料。戦略的にギャップを空ける。</p>
+        <div class="fix"><b>対策：</b>当日→数日後→1週間後と、忘れかけた頃に間隔を伸ばす。</div>
+      </div>
+      <div class="mistake">
+        <div class="mnum">MISS 02</div>
+        <h3>すぐ諦める</h3>
+        <p>「難しい＝向いてない」と2日でやめる。難しさは深い学習が起きているサイン。</p>
+        <div class="fix"><b>対策：</b>判断する前に最低2〜3週間は続ける。</div>
+      </div>
+      <div class="mistake">
+        <div class="mnum">MISS 03</div>
+        <h3>フィードバックを省く</h3>
+        <p>思い出しっぱなしで答え合わせをしない。間違いを強化するだけになる。</p>
+        <div class="fix"><b>対策：</b>想起のあと必ず情報源に戻り、ループを閉じる。</div>
+      </div>
+      <div class="mistake">
+        <div class="mnum">MISS 04</div>
+        <h3>間違いを放置する</h3>
+        <p>✕を付けて終わり。「なぜ間違えたか」を理解しない限り、ギャップは固定化する。</p>
+        <div class="fix"><b>対策：</b>誤答の論点だけ抜き出し、次のカードに作り直す。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TAKKEN APPLICATION -->
+<section class="apply">
+  <div class="wrap">
+    <span class="eyebrow">宅建への落とし込み</span>
+    <h2>過去問を、検索練習に変える</h2>
+    <p class="lead">宅建の過去問演習は、そのままアクティブリコールになります。やり方ひとつで定着が変わる。</p>
+    <div class="apply-list">
+      <div class="apply-item">
+        <div class="ai-mark">01</div>
+        <div class="ai-body"><h3>「解いて答え合わせ」で終わらせない</h3><p>正誤を確認した後、間違えた選択肢の論点をテキストに戻って確認する。このループが本体。</p></div>
+      </div>
+      <div class="apply-item">
+        <div class="ai-mark">02</div>
+        <div class="ai-body"><h3>4回、間隔を空けて回す</h3><p>学んだ当日・1〜2日後・1週間後・試験直前。同じ論点を増える間隔で自己テストする。</p></div>
+      </div>
+      <div class="apply-item">
+        <div class="ai-mark">03</div>
+        <div class="ai-body"><h3>選択肢を「白紙」で言い換える</h3><p>「この肢のどこが誤りか」を、選択肢を隠して自分の言葉で説明する。説明できれば本物。</p></div>
+      </div>
+      <div class="apply-item">
+        <div class="ai-mark">04</div>
+        <div class="ai-body"><h3>誤答だけのカードを作る</h3><p>間違えた論点だけを抜き出して自作カードに。苦手に時間を寄せるのが省人・効率の核心。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <div class="philosophy">楽に、速く、<br><span>自分を信じる力を。</span></div>
+    <p>宅建資格ラボは、AIを最大限に活用した再現性の高い学習法で、最短合格をサポートします。学習法の質問・無料相談はLINEから。</p>
+    <a class="line-btn" href="https://lin.ee/ulZ2GFN" target="_blank" rel="noopener">友だち追加してはじめる</a>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="fl">宅建資格ラボ</div>
+  <div class="fs">
+    YouTube ・ note ・ X（@takkenzettai）でも発信中<br>
+    <a href="https://lin.ee/ulZ2GFN" target="_blank" rel="noopener">https://lin.ee/ulZ2GFN</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- HERO blank ---- */
+  var hblank=document.getElementById('hblank'),
+      hbtn=document.getElementById('hbtn'),
+      hnote=document.getElementById('hnote');
+  function revealHero(){
+    hblank.textContent='8日';hblank.classList.add('show');
+    hnote.classList.add('show');hbtn.textContent='なるほど（下で体験する）';
+  }
+  hbtn.addEventListener('click',revealHero);
+  hblank.addEventListener('click',revealHero);
+  hblank.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();revealHero();}});
+
+  /* ---- EXPERIENCE 1 ---- */
+  var stages={1:document.getElementById('stage1'),2:document.getElementById('stage2'),3:document.getElementById('stage3'),4:document.getElementById('stage4')};
+  var pills=document.querySelectorAll('#stepTrack .pill');
+  var chosenConf='';
+  function gotoStep(n){
+    for(var k in stages){stages[k].style.display='none';stages[k].classList.remove('show');}
+    stages[n].style.display='block';
+    if(n===4)stages[4].classList.add('show');
+    pills.forEach(function(p){
+      var s=+p.getAttribute('data-step');
+      p.classList.remove('active','done');
+      if(s<n)p.classList.add('done');
+      if(s===n)p.classList.add('active');
+    });
+    var card=stages[n].closest('.demo-card');
+    if(card && n!==1){var y=card.getBoundingClientRect().top+window.scrollY-90;window.scrollTo({top:y,behavior:'smooth'});}
+  }
+  document.getElementById('to2').addEventListener('click',function(){gotoStep(2);});
+  document.querySelectorAll('.conf-btn').forEach(function(b){
+    b.addEventListener('click',function(){chosenConf=b.getAttribute('data-conf');gotoStep(3);});
+  });
+  document.getElementById('to4').addEventListener('click',function(){
+    var txt=(document.getElementById('recallInput').value||'').replace(/\s/g,'');
+    var hits=0;
+    if(/4条|四条/.test(txt))hits++;
+    if(/都道府県|知事/.test(txt))hits++;
+    if(/(農業委員会).*(届出)|(届出)/.test(txt)||/市街化/.test(txt))hits++;
+    var v=document.getElementById('verdict');
+    var msg;
+    if(txt.length<4){
+      msg='<strong>1文字も書けませんでしたか？</strong> それでも「読んだ」感覚はあったはず。これが流暢性の錯覚の正体です。あなたが申告した自信度は「'+(chosenConf||'—')+'」でした。';
+    }else if(hits>=3){
+      msg='<strong>3要素すべて再現できました。</strong>これが「想起できる」状態。申告は「'+chosenConf+'」——一致していれば、メタ認知も正確です。この感覚を全範囲で作るのが目標。';
+    }else{
+      msg='<strong>'+hits+'/3 要素を再現。</strong>「'+chosenConf+'」と感じていても、手を動かすと抜けが見える。これがギャップの可視化です。再読では永遠に埋まりません。書けなかった所だけ、テキストに戻りましょう。';
+    }
+    v.innerHTML=msg;
+    gotoStep(4);
+  });
+  document.getElementById('resetDemo').addEventListener('click',function(){
+    document.getElementById('recallInput').value='';chosenConf='';gotoStep(1);
+  });
+
+  /* ---- EVIDENCE bars (animate on view) ---- */
+  var bars=document.getElementById('bars');
+  var barFired=false;
+  function fillBars(){
+    if(barFired)return;barFired=true;
+    document.querySelectorAll('.bar-fill').forEach(function(f){f.style.width=f.getAttribute('data-w')+'%';});
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)fillBars();});},{threshold:.4});
+    io.observe(bars);
+  }else{fillBars();}
+
+  /* ---- EXPERIENCE 2: flashcards ---- */
+  var cards=[
+    {kick:'▶ 農地法',q:'自分の農地を駐車場に転用する。何条の許可が必要？',a:'農地法 4条',note:'転用＝農地を農地以外にすること。原則は都道府県知事等の許可。'},
+    {kick:'▶ 農地法・罰則',q:'農地法の無許可転用、法人の罰金上限は？',a:'1億円以下',note:'個人は300万円以下。法人は1億円以下——桁が違う（両罰規定）。'},
+    {kick:'▶ 宅建業法',q:'クーリング・オフできる期間は、書面告知日から起算して？',a:'8日以内',note:'宅建業者が自ら売主の場合。8日を過ぎる、または引渡し＋代金全額支払いで不可に。'},
+    {kick:'▶ 農地法',q:'市街化区域内の農地を転用する場合の手続きは？',a:'農業委員会へ届出',note:'市街化区域内は許可不要。あらかじめ届け出れば足りる。'}
+  ];
+  var idx=0,okCount=0;
+  var flashcard=document.getElementById('flashcard'),
+      fcKicker=document.getElementById('fcKicker'),
+      fcQ=document.getElementById('fcQ'),fcA=document.getElementById('fcA'),fcNote=document.getElementById('fcNote'),
+      fcCounter=document.getElementById('fcCounter'),
+      deckArea=document.getElementById('deckArea'),deckDone=document.getElementById('deckDone'),
+      deckScore=document.getElementById('deckScore');
+  function renderCard(){
+    var c=cards[idx];
+    fcKicker.textContent=c.kick;fcQ.textContent=c.q;fcA.textContent=c.a;fcNote.textContent=c.note;
+    fcCounter.textContent=(idx+1)+' / '+cards.length;
+    flashcard.classList.remove('flipped');
+  }
+  function flip(){flashcard.classList.toggle('flipped');}
+  flashcard.addEventListener('click',flip);
+  flashcard.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
+  function grade(ok){
+    if(ok)okCount++;
+    idx++;
+    if(idx>=cards.length){
+      deckArea.style.display='none';
+      deckScore.textContent=okCount+' / '+cards.length+' 思い出せた';
+      deckDone.classList.add('show');
+    }else{renderCard();}
+  }
+  document.getElementById('gradeOk').addEventListener('click',function(){grade(true);});
+  document.getElementById('gradeNg').addEventListener('click',function(){grade(false);});
+  document.getElementById('deckReset').addEventListener('click',function(){
+    idx=0;okCount=0;deckDone.classList.remove('show');deckArea.style.display='block';renderCard();
+  });
+  renderCard();
+
+  /* ---- EXPERIENCE 3: blank recall ---- */
+  document.getElementById('showModel').addEventListener('click',function(){
+    document.getElementById('modelAnswer').classList.add('show');
+    this.textContent='照合中：書けなかった所だけテキストへ';
+    this.disabled=true;this.style.opacity=.6;
+  });
+
+  /* ---- SPACED schedule ---- */
+  function fmt(d){
+    var w=['日','月','火','水','木','金','土'][d.getDay()];
+    return (d.getMonth()+1)+'/'+d.getDate()+'（'+w+'）';
+  }
+  function addDays(base,n){var d=new Date(base);d.setDate(d.getDate()+n);return d;}
+  function buildSchedule(){
+    var val=document.getElementById('examDate').value;
+    var tl=document.getElementById('timeline');
+    if(!val){tl.innerHTML='<p class="src">試験日を選んでください。</p>';return;}
+    var exam=new Date(val+'T00:00:00');
+    var today=new Date();today.setHours(0,0,0,0);
+    var items=[
+      {when:'学んだ当日',off:0,from:'today',what:'インプット直後に一度、見ずに想起。記銘の起点をつくる。'},
+      {when:'1〜2日後',off:2,from:'today',what:'最初の忘却が来る前に再想起。間隔を空け始める。'},
+      {when:'1週間後',off:7,from:'today',what:'忘れかけた頃が狙い目。ここで出せれば定着は強い。'},
+      {when:'試験7日前',off:-7,from:'exam',what:'全範囲を高速で総ざらい。誤答カードだけ重点的に。'},
+      {when:'試験当日',off:0,from:'exam',what:'本試験。想起の総決算。',exam:true}
+    ];
+    var html='';
+    items.forEach(function(it,i){
+      var d=it.from==='exam'?addDays(exam,it.off):addDays(today,it.off);
+      if(it.from==='exam'&&it.off===0)d=exam;
+      html+='<div class="tl-item'+(it.exam?' exam':'')+'">'
+        +'<div class="tl-dot">'+(it.exam?'★':(i+1))+'</div>'
+        +'<div class="tl-body"><span class="tl-when">'+it.when+'</span><span class="tl-date">'+fmt(d)+'</span>'
+        +'<div class="tl-what">'+it.what+'</div></div></div>';
+    });
+    tl.innerHTML=html;
+  }
+  document.getElementById('buildSched').addEventListener('click',buildSchedule);
+  buildSchedule();
+})();
+</script>
+</body>
+</html>
